@@ -17,6 +17,40 @@ Analyses crop yield, weather, soil and market price data using Python, SQL (SQLi
 If PowerShell blocks activation, run `Set-ExecutionPolicy -Scope Process RemoteSigned` first.
 In VS Code, install the Python extension, pick the `.venv` interpreter and press F5.
 
+## Browser dashboard
+After running `python main.py`, run `python -m streamlit run app.py`
+and open http://localhost:8501.
+
+## Project Flowchart
+
+```mermaid
+flowchart TD
+    A["Start: python main.py"] --> B{"Raw data exists?"}
+    B -- No --> C["Generate synthetic data"]
+    B -- Yes --> D["Clean data and build features"]
+    C --> D
+    D --> E["SQL analysis in SQLite"]
+    E --> F["Train and test ML models"]
+    F --> G["Save charts and metrics"]
+```
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    RAW[("Farm and price CSVs")] --> CLEAN["clean.py"]
+    CLEAN --> DATA[("Processed CSVs")]
+    DATA --> SQL["sql_analysis.py"]
+    SQL --> DB[("SQLite database")]
+    DATA --> ML["models.py"]
+    ML --> MODELS[("Saved models")]
+    ML --> REP["Metrics"]
+    DATA --> APP["Streamlit dashboard: app.py"]
+    MODELS --> APP
+    REP --> APP
+    DATA -.-> PBI["Power BI (manual build)"]
+```
+
 ## Pipeline
 1. Generate sample data (only if `data/raw` is empty)
 2. Clean and validate; build lag, rolling and seasonal features
